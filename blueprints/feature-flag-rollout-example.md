@@ -11,7 +11,7 @@ companion_markdown_url: "/blueprints/feature-flag-rollout-example.md"
 
 # Deep Worked Example: Feature Flag Rollout Manager
 
-*One real production feature built end-to-en — howing the exact failure traces of a "normal" build vs. a Human + Agent First build across Contracts, API, UI, CLI, and CI.*
+*One real production feature built end-to-end — showing the exact failure traces of a "normal" build vs. a Human + Agent First build across Contracts, API, UI, CLI, and CI.*
 
 ---
 
@@ -57,13 +57,13 @@ Turn 4 (API Agent):     Guesses "percentage" → HTTP 400 {"error":"Invalid requ
 Turn 5 (CLI Agent):     Runs `./rollout.sh checkout-v2 prod 25` → hangs 120s waiting on stdin "[y/n]" → timeout.
 ```
 
-> **The Takeaway:** Both failed for the **exact same architectural reasons* — issing semantic roles, missing programmatic error linkage, unstated constraints, and non-deterministic side-effect boundaries.
+> **The Takeaway:** Both failed for the **exact same architectural reasons* — missing semantic roles, missing programmatic error linkage, unstated constraints, and non-deterministic side-effect boundaries.
 
 ---
 
 ## Part 2: Single-Source Contract Layer (`contracts/rollout.ts`)
 
-Everythin — ackend validation, OpenAPI/MCP tool definitions, UI form hints, and CLI validatio — erives from **one typed contract** so human and agent interfaces can never drift.
+Everything — backend validation, OpenAPI/MCP tool definitions, UI form hints, and CLI validation — derives from **one typed contract** so human and agent interfaces can never drift.
 
 ```ts
 // contracts/rollout.ts
@@ -142,7 +142,7 @@ export interface RolloutResponse {
 
 ## Part 3: Recoverable Backend API (`src/adapters/http/rolloutHandler.ts`)
 
-Notice how every failure mode returns a structured, self-explaining `application/problem+json` respons — ero vague `400`s, bounded pagination, and **atomic, payload-fingerprinted idempotency** (so concurrent double-clicks don't race and reusing a key with different parameters returns `409 Conflict`).
+Notice how every failure mode returns a structured, self-explaining `application/problem+json` response — zero vague `400`s, bounded pagination, and **atomic, payload-fingerprinted idempotency** (so concurrent double-clicks don't race and reusing a key with different parameters returns `409 Conflict`).
 
 > **Reference slice note:** `flagStore` and `idempotencyCache` represent your repository/Redis adapters. In production, `acquireLock()` uses an atomic `SET NX` or database unique constraint on `idempotency_key` to prevent race conditions.
 
@@ -580,7 +580,7 @@ And after clicking `Preview prod rollout` with `25` and `"Canary wave 1"`:
 
 ## Part 5: Dual-Mode CLI Calling the Exact Same Contract (`scripts/flags-cli.mjs`)
 
-Backend and SRE engineer — lus terminal agent — et the exact same safety model as Blueprint 03: explicit `--dry-run` or `--yes` required (never silent mutations), clean JSON errors even on unknown flags or HTML 502 responses, and deterministic exit codes:
+Backend and SRE engineers — plus terminal agents — get the exact same safety model as Blueprint 03: explicit `--dry-run` or `--yes` required (never silent mutations), clean JSON errors even on unknown flags or HTML 502 responses, and deterministic exit codes:
 
 ```js
 #!/usr/bin/env node

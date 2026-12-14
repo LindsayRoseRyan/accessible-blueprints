@@ -23,9 +23,9 @@ verification_tools:
 
 ## 1. Plain-Language Summary
 
-- **What this solves:** When AI agents hand work back to human — or code review, production deploys, database migrations, or incident triag — he **handoff itself is an accessibility surface**. Dumping 2,000 lines of raw logs, burying risky side effects inside chatty paragraphs, or asking vague open-ended questions causes cognitive fatigue, breaks screen-reader navigation, and leads to rubber-stamp approvals.
+- **What this solves:** When AI agents hand work back to humans — for code review, production deploys, database migrations, or incident triage — the **handoff itself is an accessibility surface**. Dumping 2,000 lines of raw logs, burying risky side effects inside chatty paragraphs, or asking vague open-ended questions causes cognitive fatigue, breaks screen-reader navigation, and leads to rubber-stamp approvals.
 - **Who it serves:** Engineers building agentic products, internal platform/ops teams deploying coding or SRE agents, and every human reviewer (especially neurodivergent, keyboard-only, or screen-reader users).
-- **Definition of done:** Every high-stakes agent action pauses at an explicit, scannable **Decision Packet** stating intent, blast radius, verification evidence, rollback path, and clear discrete choice — ever a wall of unstructured text.
+- **Definition of done:** Every high-stakes agent action pauses at an explicit, scannable **Decision Packet** stating intent, blast radius, verification evidence, rollback path, and clear discrete choices — never a wall of unstructured text.
 
 ---
 
@@ -57,7 +57,7 @@ verification_tools:
 - **MUST** offer explicit, unambiguous choices at every pause point (e.g., `Approve`, `Run dry-run again`, `Reject & roll back`) that work via keyboard, screen reader, and structured API reply.
 
 ### U — Understandable (Decision-Ready Escalations)
-- **MUST** include a concrete **recommended option** and trade-off summary whenever escalating an error or ambiguit — ever hand back a bare stack trace.
+- **MUST** include a concrete **recommended option** and trade-off summary whenever escalating an error or ambiguity — never hand back a bare stack trace.
 - **MUST** separate **verified facts** (actual test output, command exit codes, live state checks) from **agent inferences or proposals**.
 
 ### R — Robust (Dual JSON + Human View)

@@ -23,7 +23,7 @@ verification_tools:
 
 ## 1. Plain-Language Summary
 
-- **What this solves:** Most repositories rely on tribal knowledg — idden setup steps, sprawling mega-files, undocumented environment variables, and interactive scripts that hang automation. That punishes new hires, neurodivergent engineers, assistive-tech users, *and* coding agents equally.
+- **What this solves:** Most repositories rely on tribal knowledge — hidden setup steps, sprawling mega-files, undocumented environment variables, and interactive scripts that hang automation. That punishes new hires, neurodivergent engineers, assistive-tech users, *and* coding agents equally.
 - **Who it serves:** Every engineer across the stack (frontend, backend, platform, QA) and any coding agent working in the repository.
 - **Definition of done:** A human engineer or an AI agent can clone the repo, understand its boundaries in under 2 minutes, run one deterministic verification command without guessing, and ship a change without violating hidden rules.
 
@@ -56,9 +56,9 @@ verification_tools:
 - **MUST** ensure destructive commands (DB resets, live deploys, migrations) require explicit flags (e.g., `--confirm-prod`) and never trigger from default test/check scripts.
 
 ### U — Understandable (Boundaries, Intent & Failures Are Explicit)
-- **MUST** enforce typed contracts at module and service boundaries using **one** schema tool for your stack (e.g., TypeScript + Zod, Pydantic, JSON Schema, OpenAPI, or Protobu — ick one, not all).
+- **MUST** enforce typed contracts at module and service boundaries using **one** schema tool for your stack (e.g., TypeScript + Zod, Pydantic, JSON Schema, OpenAPI, or Protobuf — pick one, not all).
 - **SHOULD** keep source files focused on one responsibility (target under ~300–400 lines; split when a file mixes I/O, state, and business rules).
-- **SHOULD** record architectural *why* decisions in short, numbered **ADRs** (*Architecture Decision Records — -page Markdown notes in `docs/adr/0001-title.md` explaining *why* a tradeoff was made) so neither humans nor agents undo intentional choices.
+- **SHOULD** record architectural *why* decisions in short, numbered **ADRs** (*Architecture Decision Records — 1-page Markdown notes in `docs/adr/0001-title.md` explaining *why* a tradeoff was made) so neither humans nor agents undo intentional choices.
 
 > **Newer to full-stack setups?** You don't need an enterprise monorepo to use this blueprint. Pick **one** task runner (`package.json`, `Makefile`, *or* `justfile`) and **one** schema validator for your language. The clarity comes from having one predictable place for rules, config, and checks.
 

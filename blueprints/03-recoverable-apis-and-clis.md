@@ -25,12 +25,12 @@ verification_tools:
 
 - **What this solves:** Backend APIs and CLI tools are often treated as "not accessibility territory." Yet vague `400 Bad Request` errors, unbounded payloads, color-only terminal output, and interactive CLI prompts create massive friction for human engineers (including screen-reader and color-blind users) *and* cause AI agents to loop, hallucinate, or hang indefinitely.
 - **Who it serves:** Backend, platform, infrastructure, DevTools, and MCP/agent engineers.
-- **Definition of done:** Every API error and CLI command tells both a human and an agent **what happened, why, whether it is safe to retry, and the exact next step* — ith deterministic schemas, exit codes, and dry-run safety boundaries.
+- **Definition of done:** Every API error and CLI command tells both a human and an agent **what happened, why, whether it is safe to retry, and the exact next step* — with deterministic schemas, exit codes, and dry-run safety boundaries.
 
 > **Quick Glossary (Plain English):**
 > - **RFC 9457 (Problem Details):** The internet standard JSON shape for HTTP errors (`type`, `title`, `status`, `detail`) instead of every API inventing its own error format.
 > - **Idempotency-Key:** A unique ID the caller generates once per action so retrying after a network hiccup never charges or deploys twice.
-> - **`stdout` vs. `stderr`:** Two separate terminal output stream — ata goes to `stdout` (so scripts/agents can parse `--json`), while errors and progress go to `stderr`.
+> - **`stdout` vs. `stderr`:** Two separate terminal output streams — data goes to `stdout` (so scripts/agents can parse `--json`), while errors and progress go to `stderr`.
 > - **`TTY` & `NO_COLOR`:** A `TTY` is an interactive human terminal (as opposed to a pipe or script); `NO_COLOR=1` is the standard env var telling CLIs to strip ANSI color escape codes.
 
 ---
@@ -249,7 +249,7 @@ if __name__ == "__main__":
 
 ## 5. Automated Verification Gate
 
-Verify both human usability and machine/agent parseability cross-platform (Windows, macOS, Linux) in C — ncluding a **real TTY test** for `NO_COLOR` (note that simply running a CLI inside a non-TTY subshell would falsely pass even if `NO_COLOR` support were broken):
+Verify both human usability and machine/agent parseability cross-platform (Windows, macOS, Linux) in CI — including a **real TTY test** for `NO_COLOR` (note that simply running a CLI inside a non-TTY subshell would falsely pass even if `NO_COLOR` support were broken):
 
 ```python
 # tests/contracts/test_cli_contract.py (run with: pytest tests/contracts/test_cli_contract.py)

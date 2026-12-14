@@ -23,8 +23,8 @@ verification_tools:
 
 ## 1. Plain-Language Summary
 
-- **What this solves:** Accessibility and agent-readiness that depend on memory or occasional manual audits decay within week — specially now that coding agents ship PRs at high velocity. Without automated CI gates, unlabeled buttons, bare `400` errors, hanging CLI scripts, and bloated `AGENTS.md` files slip straight into `main`.
-- **Who it serves:** QA, platform, DevOps, frontend, and backend engineer — nd coding agents that rely on fast, deterministic CI feedback to self-correct before human review.
+- **What this solves:** Accessibility and agent-readiness that depend on memory or occasional manual audits decay within weeks — especially now that coding agents ship PRs at high velocity. Without automated CI gates, unlabeled buttons, bare `400` errors, hanging CLI scripts, and bloated `AGENTS.md` files slip straight into `main`.
+- **Who it serves:** QA, platform, DevOps, frontend, and backend engineers — and coding agents that rely on fast, deterministic CI feedback to self-correct before human review.
 - **Definition of done:** Every pull request automatically verifies repo clarity, WCAG 2.2 AA + AXTree snapshots, RFC 9457 error contracts, CLI dual-mode behavior, and reports results in a scannable, accessible summary.
 
 ---
@@ -48,7 +48,7 @@ verification_tools:
 - **MUST** output machine-readable test reports (JSON / JUnit) alongside human-readable summaries so coding agents can parse failures without scraping raw ANSI logs.
 
 ### O — Operable (One Local Command Mirrors CI Exactly)
-- **MUST** run the exact same non-interactive commands in CI that engineers and agents run locally (`npm run check`, `pytest`, etc. — ero "CI-only mystery scripts."
+- **MUST** run the exact same non-interactive commands in CI that engineers and agents run locally (`npm run check`, `pytest`, etc.) — zero "CI-only mystery scripts."
 - **MUST** keep core PR gates fast (target under 3–5 minutes) by running Repo, UI, and API/CLI gates in parallel.
 
 ### U — Understandable (Actionable Failure Diagnostics)
@@ -142,7 +142,7 @@ jobs:
 
 ### 4.2 Accessible Step Summary Script (`scripts/ci-summary.mjs`)
 
-Instead of forcing humans (or agents) to dig through 500 lines of log output, turn the JSON test report into a tight, scannable Markdown tabl — ecursing into nested `test.describe()` suites and handling missing reports cleanly:
+Instead of forcing humans (or agents) to dig through 500 lines of log output, turn the JSON test report into a tight, scannable Markdown table — recursing into nested `test.describe()` suites and handling missing reports cleanly:
 
 ```js
 // scripts/ci-summary.mjs

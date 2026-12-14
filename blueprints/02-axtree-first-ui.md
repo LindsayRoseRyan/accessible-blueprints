@@ -25,7 +25,7 @@ verification_tools:
 
 - **What this solves:** Screen readers and modern browser agents read the exact same interface: the browser's **Accessibility Tree (AXTree)**. When UI relies on clickable `<div>`s, unlabeled icons, visual-only red borders, or custom widgets with missing ARIA states, both assistive-tech users and AI agents fail in the exact same places.
 - **Who it serves:** Frontend engineers, design-system teams, QA engineers, assistive-tech users, and browser/testing agents.
-- **Definition of done:** Every core user flow can be perceived and completed using **only the keyboard and accessibility tree* — ero brittle CSS selectors, zero vision hacks, and zero mystery states.
+- **Definition of done:** Every core user flow can be perceived and completed using **only the keyboard and accessibility tree* — zero brittle CSS selectors, zero vision hacks, and zero mystery states.
 
 ---
 
@@ -176,7 +176,7 @@ verification_tools:
 
 ### 4.2 What Both a Screen Reader and a Browser Agent Actually See (AXTree Snapshot)
 
-> **Reading Playwright's `ariaSnapshot` YAML:** Each line shows `- <role> "<accessible name>"`. Lines like `- /description:` represent the element's programmatic `aria-describedby` tex — he exact hints a screen reader or browser agent receives.
+> **Reading Playwright's `ariaSnapshot` YAML:** Each line shows `- <role> "<accessible name>"`. Lines like `- /description:` represent the element's programmatic `aria-describedby` text — the exact hints a screen reader or browser agent receives.
 
 ```yaml
 - main:
